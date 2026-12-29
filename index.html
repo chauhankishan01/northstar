@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <meta name="description" content="A clean, responsive student registration form." />
+  <title>Register · Northstar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Northstar home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>northstar<span class="brand-dot">.</span></span>
+      </a>
+      <div class="secure-note"><span class="secure-icon" aria-hidden="true">✓</span> Simple · Secure · Online</div>
+    </header>
+
+    <main id="top" class="main-layout">
+      <section class="intro-panel" aria-labelledby="intro-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> REGISTRATION PORTAL</div>
+        <h1 id="intro-title">Your next chapter<br /><span>starts here.</span></h1>
+        <p class="intro-copy">A few details are all we need to get you started. Complete the form and you're on your way.</p>
+        <div class="progress-card">
+          <div class="progress-top"><span>YOUR REGISTRATION</span><span id="progress-label">0% complete</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-foot"><span class="progress-dot"></span> Takes about 2 minutes</div>
+        </div>
+        <div class="trust-row">
+          <div class="trust-icon" aria-hidden="true">✦</div>
+          <div><strong>Just the essentials</strong><span>Your details are used for registration purposes.</span></div>
+        </div>
+        <div class="decor-orb orb-one"></div><div class="decor-orb orb-two"></div>
+      </section>
+
+      <section class="form-panel" aria-labelledby="form-title">
+        <div class="form-heading">
+          <div>
+            <div class="step-label"><span>01</span> <span class="step-rule"></span> PERSONAL DETAILS</div>
+            <h2 id="form-title">Create your profile</h2>
+            <p>Enter your information in the fields below.</p>
+          </div>
+          <div class="form-badge" aria-hidden="true">✳</div>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <div class="field-group">
+            <label for="full-name">Full name <span class="required">*</span></label>
+            <div class="input-wrap"><span class="field-icon" aria-hidden="true">♙</span><input id="full-name" name="fullName" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" maxlength="80" required /></div>
+            <small class="field-error" id="name-error" aria-live="polite"></small>
+          </div>
+
+          <div class="field-grid">
+            <div class="field-group">
+              <label for="dob">Date of birth <span class="required">*</span></label>
+              <div class="input-wrap"><span class="field-icon" aria-hidden="true">▦</span><input id="dob" name="dob" type="date" autocomplete="bday" required /></div>
+              <small class="field-error" id="dob-error" aria-live="polite"></small>
+            </div>
+            <div class="field-group">
+              <label for="mobile">Mobile number <span class="required">*</span></label>
+              <div class="input-wrap"><span class="field-icon phone-icon" aria-hidden="true">⌕</span><input id="mobile" name="mobile" type="tel" placeholder="10-digit number" inputmode="numeric" autocomplete="tel" maxlength="10" required /></div>
+              <small class="field-error" id="mobile-error" aria-live="polite"></small>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="address">Residential address <span class="required">*</span></label>
+            <div class="input-wrap textarea-wrap"><span class="field-icon address-icon" aria-hidden="true">⌖</span><textarea id="address" name="address" placeholder="House / street, area, city, state" rows="3" maxlength="300" autocomplete="street-address" required></textarea></div>
+            <div class="field-meta"><small class="field-error" id="address-error" aria-live="polite"></small><small class="char-count" id="address-count">0 / 300</small></div>
+          </div>
+
+          <label class="consent-row" for="consent"><input id="consent" type="checkbox" required /><span class="custom-check" aria-hidden="true"></span><span>I confirm that the information provided is accurate.</span></label>
+          <small class="field-error consent-error" id="consent-error" aria-live="polite"></small>
+
+          <button class="submit-button" id="submit-button" type="submit">
+            <span>Submit registration</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="form-footnote"><span aria-hidden="true">▣</span> Your information is handled with care.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer"><span>© <span id="year"></span> Northstar Portal</span><span>Made for a smoother start <b>✦</b></span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <span><strong>Form submitted!</strong><small>This is a frontend demo. Firebase is not connected yet.</small></span>
+    <button class="toast-close" id="toast-close" type="button" aria-label="Close notification">×</button>
+  </div>
+</body>
+</html>
